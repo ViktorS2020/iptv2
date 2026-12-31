@@ -1,0 +1,9 @@
+{
+  "appId": "ua.iptv2.remote",
+  "appName": "IPTV2 Remote",
+  "webDir": "www",
+  "server": {
+    "cleartext": true,
+    "androidScheme": "http"
+  }
+}

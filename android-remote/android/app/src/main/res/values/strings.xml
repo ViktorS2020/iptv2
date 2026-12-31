@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">IPTV2 Remote</string>
+    <string name="title_activity_main">IPTV2 Remote</string>
+    <string name="package_name">ua.iptv2.remote</string>
+    <string name="custom_url_scheme">ua.iptv2.remote</string>
+</resources>

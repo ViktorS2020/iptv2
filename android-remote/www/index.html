@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPTV2 v02.2026 Remote</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>📺 IPTV2 v02.2026 (by Valder&AI)</h1>
+    <button id="settings-btn" class="icon-btn">⚙️</button>
+  </header>
+
+  <main>
+    <div id="status" class="status" data-i18n="connecting">Підключення...</div>
+
+    <!-- Головний екран (пульт) -->
+    <div id="remote-panel">
+      <div id="touchpad" style="width:100%; height:220px; background:#1a1a1a; border:1px solid #333; border-radius:12px; margin:16px 0; position:relative; touch-action:none;">
+        <div data-i18n="touchpadHint" style="position:absolute; bottom:10px; left:50%; transform:translateX(-50%); color:#666; font-size:12px; user-select:none;">Торкніться та ведіть пальцем</div>
+      </div>
+
+      <div class="control-row">
+        <button id="btn-back" class="ctrl-btn" data-i18n="back">⬅️ Назад</button>
+        <button id="btn-menu" class="ctrl-btn" data-i18n="menu">📡 Канали</button>
+        <button id="btn-home-menu" class="ctrl-btn" data-i18n="homeMenu">🏠 Меню</button>
+      </div>
+
+      <div class="control-row big-row">
+        <button id="btn-play-pause" class="ctrl-btn big">⏯️</button>
+        <button id="btn-seek-back" class="ctrl-btn big">⏪</button>
+        <button id="btn-seek-fwd" class="ctrl-btn big">⏩</button>
+        <button id="btn-stop" class="ctrl-btn big">⏹️</button>
+      </div>
+
+      <div class="control-row big-row">
+        <button id="btn-channel-prev" class="ctrl-btn huge" data-i18n="channelPrev">📺 − Канал</button>
+        <button id="btn-channel-next" class="ctrl-btn huge" data-i18n="channelNext">📺 + Канал</button>
+      </div>
+
+      <div class="control-row big-row">
+        <button id="btn-pc-vol-down" class="ctrl-btn huge" data-i18n="volDown">🔉 −</button>
+        <button id="btn-pc-vol-up" class="ctrl-btn huge" data-i18n="volUp">🔊 +</button>
+        <button id="btn-pc-mute" class="ctrl-btn huge" data-i18n="mute">🔇</button>
+      </div>
+
+      <div class="control-row">
+        <button id="btn-yt-mode" class="ctrl-btn" data-i18n="youtube">▶️ YouTube</button>
+        <button id="btn-browser-mode" class="ctrl-btn" data-i18n="browser">🌐 Браузер</button>
+        <button id="btn-video-mode" class="ctrl-btn" data-i18n="video">🎬 Відео</button>
+        <button id="btn-settings-mode" class="ctrl-btn" data-i18n="settings">⚙️ Налаштування</button>
+      </div>
+      <div id="yt-panel" class="hidden">
+        <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+  <input type="text" id="yt-search-input" data-i18n-ph="ytPlaceholder" placeholder="Пошук YouTube..." style="flex: 1;">
+  <select id="voice-lang" class="ctrl-btn" style="flex: 0 0 auto; padding: 8px; min-width: 70px;" title="Мова голосового пошуку">
+    <option value="uk-UA">🇺🇦 UK</option>
+    <option value="en-US">🇬🇧 EN</option>
+  </select>
+  <button id="btn-voice-search" class="ctrl-btn" style="flex: 0 0 auto; padding: 12px; min-width: 50px;">🎤</button>
+</div>
+        <button id="btn-yt-search" class="ctrl-btn" data-i18n="ytSearch">Знайти</button>
+        <div id="yt-results"></div>
+      </div>
+
+      <div id="video-panel-pult" class="hidden" style="margin:12px 0; padding:12px; background:#151515; border-radius:8px;">
+        <div data-i18n="videoList" style="font-weight:bold; color:#00e676; margin-bottom:8px;">🎬 Відео з папки</div>
+        <div id="video-list-pult"></div>
+      </div>
+
+      <div id="browser-panel-pult" class="hidden" style="margin:12px 0; padding:12px; background:#151515; border-radius:8px;">
+        <div data-i18n="browserOnTv" style="font-weight:bold; color:#00e676; margin-bottom:8px;">🌐 Браузер на ТБ</div>
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+          <input type="text" id="browser-url-pult" placeholder="https://..." value="https://www.google.com" style="flex: 1;">
+          <button id="btn-browser-open-pult" class="ctrl-btn" data-i18n="browserOpen">Відкрити</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-browser-fullscreen-pult" class="ctrl-btn" data-i18n="browserFs">⛶ На весь екран</button>
+          <button id="btn-browser-close-pult" class="ctrl-btn danger" data-i18n="browserClose">✖️ Закрити</button>
+        </div>
+      </div>
+
+      <details style="margin:12px 0;">
+        <summary data-i18n="mouseMore" style="cursor:pointer;color:#00e676;padding:8px;">🖱️ Мишка / додатково</summary>
+        <div class="control-row">
+          <button id="btn-mouse-up" class="ctrl-btn">⬆️</button>
+          <button id="btn-mouse-down" class="ctrl-btn">⬇️</button>
+          <button id="btn-mouse-left" class="ctrl-btn">⬅️</button>
+          <button id="btn-mouse-right" class="ctrl-btn">➡️</button>
+          <button id="btn-mouse-click" class="ctrl-btn">🖱️</button>
+        </div>
+        <div class="control-row">
+          <button id="btn-mouse-left-click" class="ctrl-btn">🖱️L</button>
+          <button id="btn-mouse-right-click" class="ctrl-btn">🖱️R</button>
+          <button id="btn-lang" class="ctrl-btn" data-i18n="langSwitch">🌐 Мова</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- Панель каналів -->
+    <div id="channels-panel" class="hidden">
+      <h2 data-i18n="channels">📡 Канали</h2>
+      <input type="text" id="channel-search" data-i18n-ph="search" placeholder="Пошук...">
+      <div id="channel-list"></div>
+        <div style="margin-top:8px;">
+          <button id="btn-epg" class="ctrl-btn" style="width:100%;" data-i18n="epg">📺 Телегід</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button id="btn-browser" class="ctrl-btn" style="width:100%;">🌐 Браузер</button>
+        </div>
+        <div id="browser-panel" class="hidden" style="margin-top:8px;">
+          <input type="text" id="browser-url" placeholder="https://..." style="width:100%; padding:8px; background:#1a1a1a; border:1px solid #444; border-radius:6px; color:#fff; margin-bottom:8px;">
+          <div style="display:flex; gap:8px;">
+            <button id="btn-browser-open" class="ctrl-btn" style="flex:1;">Відкрити</button>
+            <button id="btn-browser-fullscreen" class="ctrl-btn" style="flex:1;">⛶ F11</button>
+            <button id="btn-browser-close" class="ctrl-btn danger" style="flex:1;">✖️ Закрити</button>
+          </div>
+        </div>
+      <button id="btn-back-to-remote" class="ctrl-btn" data-i18n="backToRemote">⬅️ Назад до пульта</button>
+    </div>
+
+    <!-- Панель налаштувань -->
+    <div id="settings-panel" class="hidden">
+      <h2 data-i18n="settings">⚙️ Налаштування</h2>
+      <label data-i18n="langLabel">Мова інтерфейсу / Interface language:</label>
+      <select id="lang-select" class="ctrl-btn" style="width:100%; margin-bottom:8px;">
+        <option value="uk">🇺🇦 Українська</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+
+      <label data-i18n="serverLabel">Сервер IPTV2 v02.2026:</label>
+      <input type="text" id="server-url" placeholder="http://192.168.88.88:19876">
+      <button id="btn-save-server" class="ctrl-btn" data-i18n="save">Зберегти</button>
+
+      <h3 data-i18n="playlists">Плейлисти</h3>
+      <div id="playlist-list"></div>
+      <input type="text" id="new-playlist-url" data-i18n-ph="m3uPlaceholder" placeholder="URL M3U...">
+      <button id="btn-add-playlist" class="ctrl-btn" data-i18n="add">Додати</button>
+
+      <h3 data-i18n="openTv">📺 Відкрити на ТБ</h3>
+      <button id="btn-open-tv" class="ctrl-btn" data-i18n="openTvBtn">Відкрити плеєр на екрані ТБ</button>
+      <div style="font-size:12px;color:#aaa;margin-top:4px;">
+        Або відкрийте в браузері на іншому ПК:<br>
+        <code id="tv-url" style="color:#00e676;">http://192.168.88.88:19876/tv</code>
+      </div>
+
+      <h3 data-i18n="youtube">YouTube</h3>
+      <p style="font-size:12px;color:#aaa;">Пошук YouTube — на головному екрані пульта (кнопка ▶️ YouTube)</p>
+
+      <h3 data-i18n="service">Сервіс</h3>
+      <button id="btn-service" class="ctrl-btn" data-i18n="service">🔧 Сервіс</button>
+      <div id="service-panel" class="hidden">
+        <button id="btn-shutdown" class="ctrl-btn danger" data-i18n="shutdown">⏻ Вимкнути</button>
+        <button id="btn-reboot" class="ctrl-btn danger" data-i18n="reboot">🔄 Перезавантажити</button>
+      </div>
+
+      <button id="btn-back-from-settings" class="ctrl-btn" data-i18n="backToPanel">⬅️ Назад до пульта</button>
+    </div>
+  
+    <div id="log-panel" style="margin-top:20px; background:#151515; border-radius:8px; padding:8px; font-family:monospace; font-size:12px; max-height:200px; overflow-y:auto;">
+      <div data-i18n="logs" style="color:#00e676; margin-bottom:4px;">📋 Логи пульта:</div>
+      <div id="log-content" style="white-space:pre-wrap; color:#ccc; user-select:text; -webkit-user-select:text;"></div>
+    </div>
+</main>
+
+  <script src="app.js"></script>
+</body>
+</html>

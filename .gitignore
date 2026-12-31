@@ -1,0 +1,83 @@
+# Node
+node_modules/
+dist/
+.vite/
+
+# Rust
+src-tauri/target/
+**/*.rs.bk
+
+# Build
+build/
+*.AppImage
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Backups
+*.bak
+*.bak2
+*.bak3
+*.bak_val
+*.bak_yt
+*.before-deps
+
+# Дані (користувацькі)
+src-tauri/data/
+
+# Aider (AI-асистент)
+.aider*
+src-tauri/.aider*
+
+# Секрети
+.env
+.env.local
+*.secret
+*.token
+
+# Тимчасові проєкти / дампи
+bec-txt-iptv2/
+patterns/
+ProektToText-*.AppImage
+*.txt
+ім'я_файлу
+.aider*
+node_modules/
+dist/
+build/
+src-tauri/target/
+src-tauri/data/pin.txt
+src-tauri/data/epg_cache.xml
+
+# Android build artifacts (але не весь android-remote)
+android-remote/android/app/build/
+android-remote/android/.gradle/
+android-remote/android/build/
+android-remote/android/local.properties
+android-remote/node_modules/
+AppImage_IPTV_v01/
+*.apk
+
+# build artifacts
+build/
+dist/
+target/
+android-remote/android/app/build/
+android-remote/node_modules/
+
+# бекапи з суфіксами (дефіси/дати)
+*.bak.*
+*.bak-*
+*.bak_*
+
+# портативні дані (якщо випадково з'являться поза build/)
+IPTV2-data/
+iptv_data/
+aktualne/
+AppImage_IPTV_v*/
+/build/appimage/
