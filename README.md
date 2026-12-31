@@ -9,6 +9,15 @@ IPTV-плеєр для телевізора / моноблока з веб-пу�
 ![Svelte](https://img.shields.io/badge/Svelte-4-FF3E00?logo=svelte)
 ![Platform](https://img.shields.io/badge/platform-Linux%20x86__64-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Release](https://img.shields.io/github/v/release/ViktorS2020/iptv2?sort=semver)
+
+---
+
+## 📸 Screenshots
+
+![TV — Channels](docs/screenshots/tv-channels.png)
+![TV — Video](docs/screenshots/tv-video.png)
+![TV — YouTube](docs/screenshots/tv-youtube.png)
 
 ---
 
